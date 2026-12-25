@@ -1,0 +1,30 @@
+# Local conversation archive and runtime credentials
+/data/
+/extension/local_bridge_config.json
+*.token
+*.db
+*.db-shm
+*.db-wal
+
+# Private notes and local backups
+/PARTS.md
+/backups/
+
+# Generated Windows application and build output
+/AIContinuityBridge.exe
+/dist/
+/build/
+/AIContinuityBridge.spec
+
+# Python environments and caches
+/.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Logs and local tooling state
+*.log
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db

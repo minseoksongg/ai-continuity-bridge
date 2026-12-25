@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Continuity Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <div>
+      <strong>AI Continuity 패널</strong>
+      <div id="sp-status" class="sp-sub">로컬 보관소 연결 확인 중...</div>
+    </div>
+    <button id="sp-refresh" class="btn sec">동기화</button>
+  </header>
+
+  <section class="sp-box">
+    <label class="sp-label">과거 대화 · 문서 의미 검색</label>
+    <div class="sp-row">
+      <input id="sp-search-q" type="text" placeholder="주제, 함수명, 또는 #ep번호" />
+      <button id="sp-btn-search" class="btn primary">검색</button>
+    </div>
+    <div id="sp-search-out" class="sp-preview hidden"></div>
+  </section>
+
+  <section class="sp-box">
+    <label class="sp-label">최근 세션 목록</label>
+    <div id="sp-sessions" class="sp-list"></div>
+  </section>
+
+  <div id="sp-toast" class="sp-toast hidden"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

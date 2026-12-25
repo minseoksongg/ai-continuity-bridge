@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --hue: 218;
+  --wash-1: light-dark(#f5f4f0, #0d0e12);
+  --wash-2: light-dark(#f2f0ea, #121824);
+  --wash-3: light-dark(#edf0eb, #171620);
+  --wash-4: light-dark(#f8f7f3, #0f1615);
+  --wash: linear-gradient(-45deg, var(--wash-1) 0%, var(--wash-2) 34%, var(--wash-3) 67%, var(--wash-4) 100%);
+  --desk: light-dark(#fdfcf9, #14161d);
+  --desk-2: light-dark(#f7f5ef, #191c25);
+  --side: light-dark(#eceae4, #0b0d12);
+  --code-bg: light-dark(#f1efe9, #0b0d12);
+  --glass: light-dark(rgb(252 250 246 / 74%), rgb(20 22 30 / 74%));
+  --tint: light-dark(rgb(42 39 34 / 5.5%), rgb(255 255 255 / 5.5%));
+  --tint-on: light-dark(rgb(42 39 34 / 10.5%), rgb(255 255 255 / 10.5%));
+  --ink: light-dark(#2a2722, #f2f5f9);
+  --soft: light-dark(rgb(42 39 34 / 73%), rgb(242 245 249 / 66%));
+  --faint: light-dark(rgb(42 39 34 / 54%), rgb(242 245 249 / 45%));
+  --line: light-dark(rgb(42 39 34 / 11%), rgb(255 255 255 / 8.5%));
+  --line-on: light-dark(rgb(42 39 34 / 21%), rgb(255 255 255 / 16%));
+  --on-key: light-dark(#fffdf8, #050810);
+  --fine: light-dark(#4d825d, #6ca37d);
+  --warn: light-dark(#a8642a, #efb68d);
+  --bad: light-dark(#b8423b, #ee7f77);
+  --seal: light-dark(#9a5062, #dd93a3);
+  --shine: light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 5%));
+  --drop: light-dark(rgb(42 39 34 / 9%), rgb(0 0 0 / 44%));
+  --lift: 0 16px 42px var(--drop), inset 0 1px 0 var(--shine);
+
+  --key: light-dark(oklch(0.47 0.105 var(--hue)), oklch(0.74 0.11 var(--hue)));
+  --key-soft: light-dark(oklch(0.47 0.105 var(--hue) / 11%), oklch(0.74 0.11 var(--hue) / 14%));
+  --key-line: light-dark(oklch(0.47 0.105 var(--hue) / 36%), oklch(0.74 0.11 var(--hue) / 40%));
+
+  --text: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  --code: "JetBrains Mono", Consolas, "Cascadia Mono", "Pretendard Variable", monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --sidebar-w: 304px;
+  --composer-w: 372px;
+}
+
+:root[data-look="light"] {
+  color-scheme: light;
+}
+
+:root[data-look="dark"] {
+  color-scheme: dark;
+}
+
+@keyframes look {
+  from {
+    clip-path: circle(0 at var(--look-x, 100%) var(--look-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--look-x, 100%) var(--look-y, 0));
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: look 0.44s var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

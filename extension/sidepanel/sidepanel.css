@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light dark;
+  --hue: 218;
+  --wash-1: light-dark(#f5f4f0, #0d0e12);
+  --desk: light-dark(#fdfcf9, #14161d);
+  --side: light-dark(#eceae4, #0b0d12);
+  --ink: light-dark(#2a2722, #f2f5f9);
+  --soft: light-dark(rgb(42 39 34 / 72%), rgb(242 245 249 / 66%));
+  --line: light-dark(rgb(42 39 34 / 13%), rgb(255 255 255 / 10%));
+  --key: light-dark(oklch(0.47 0.105 var(--hue)), oklch(0.74 0.11 var(--hue)));
+  --on-key: light-dark(#fffdf8, #050810);
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: var(--wash-1);
+  color: var(--ink);
+  font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  font-size: 12px;
+  word-break: keep-all;
+}
+
+.sp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.sp-sub {
+  font-size: 11px;
+  color: var(--soft);
+  margin-top: 2px;
+}
+
+.sp-box {
+  margin-bottom: 14px;
+}
+
+.sp-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--soft);
+  margin-bottom: 6px;
+}
+
+.sp-row {
+  display: flex;
+  gap: 6px;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: var(--desk);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--key);
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.btn.sec {
+  background: var(--desk);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.sp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-card {
+  background: var(--desk);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.sp-card-title {
+  font-weight: 560;
+  font-size: 12px;
+  margin: 4px 0;
+  line-height: 1.38;
+}
+
+.sp-card-meta {
+  font-size: 11px;
+  color: var(--soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sp-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.sp-preview {
+  margin-top: 8px;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sp-toast {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: var(--desk);
+  color: var(--ink);
+  border: 1px solid var(--key);
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: center;
+  font-weight: 560;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 24%);
+}

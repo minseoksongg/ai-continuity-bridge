@@ -1,0 +1,156 @@
+:root {
+  color-scheme: light dark;
+  --hue: 218;
+  --wash-1: light-dark(#f5f4f0, #0d0e12);
+  --desk: light-dark(#fdfcf9, #14161d);
+  --side: light-dark(#eceae4, #0b0d12);
+  --ink: light-dark(#2a2722, #f2f5f9);
+  --soft: light-dark(rgb(42 39 34 / 72%), rgb(242 245 249 / 66%));
+  --faint: light-dark(rgb(42 39 34 / 54%), rgb(242 245 249 / 46%));
+  --line: light-dark(rgb(42 39 34 / 13%), rgb(255 255 255 / 10%));
+  --key: light-dark(oklch(0.47 0.105 var(--hue)), oklch(0.74 0.11 var(--hue)));
+  --on-key: light-dark(#fffdf8, #050810);
+  --fine: light-dark(#4d825d, #6ca37d);
+  --bad: light-dark(#b8423b, #ee7f77);
+}
+
+body {
+  width: 356px;
+  margin: 0;
+  padding: 13px;
+  background: var(--wash-1);
+  color: var(--ink);
+  font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+  font-size: 12px;
+  word-break: keep-all;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 11px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.dot.online {
+  background: var(--fine);
+}
+
+.dot.offline {
+  background: var(--bad);
+}
+
+.badge {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--desk);
+  border: 1px solid var(--line);
+  color: var(--soft);
+}
+
+.section {
+  margin-bottom: 11px;
+}
+
+.label {
+  display: block;
+  color: var(--soft);
+  font-size: 11px;
+  font-weight: 560;
+  margin-bottom: 5px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  background: var(--desk);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--key);
+}
+
+.checks {
+  margin: 7px 0;
+  color: var(--soft);
+  font-size: 11.5px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn.primary {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.btn.sec {
+  background: var(--desk);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.sec:hover {
+  border-color: var(--key);
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-actions .btn {
+  flex: 1;
+  font-size: 11px;
+  padding: 6px 4px;
+}
+
+.msg {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--key);
+  min-height: 14px;
+}

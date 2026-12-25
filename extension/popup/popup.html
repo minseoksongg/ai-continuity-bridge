@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Continuity Bridge</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="title-row">
+      <span id="status-dot" class="dot"></span>
+      <strong>AI Continuity Bridge</strong>
+    </div>
+    <span id="daemon-badge" class="badge">확인중</span>
+  </div>
+
+  <div class="section">
+    <label class="label" for="profile-label">브라우저 프로필 별칭 (계정 구분용)</label>
+    <div class="row">
+      <input id="profile-label" type="text" placeholder="예: Chrome-계정A" />
+      <button id="btn-save-profile" class="btn sec">저장</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <label class="label" for="session-select">이어받을 이전 작업 세션 선택</label>
+    <select id="session-select"></select>
+    <div class="checks">
+      <label><input type="checkbox" id="chk-attach" checked /> 상세 기록(.md) 파일 함께 첨부</label>
+    </div>
+    <button id="btn-inject" class="btn primary full">현재 탭에 이어받기 주입</button>
+  </div>
+
+  <div class="footer-actions">
+    <button id="btn-capture-now" class="btn sec">현재 탭 백업</button>
+    <button id="btn-open-sidepanel" class="btn sec">사이드 패널</button>
+    <button id="btn-open-dashboard" class="btn sec">워크벤치 열기</button>
+  </div>
+
+  <div id="msg" class="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
