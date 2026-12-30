@@ -10,6 +10,7 @@ from typing import Any
 from .db import ContinuityDB
 from .paths import (
     BLOCKED_FILENAME_RE,
+    extract_codex_cwd,
     mtime_to_iso,
     normalize_cwd,
     now_iso,
@@ -384,8 +385,8 @@ class TranscriptIngestor:
                 if m_name:
                     model = m_name
 
-        final_title = title or first_snippet or (
-            f"Claude ({jf.stem[:8]})" if offset == 0 else ""
+        final_title = title or (
+            (first_snippet or f"Claude ({jf.stem[:8]})") if offset == 0 else ""
         )
         self.db.upsert_session(
             session_id=session_id,
@@ -920,8 +921,8 @@ class TranscriptIngestor:
                     )
                     next_idx += 1
 
-        ag_title = first_title or (
-            f"Antigravity ({cdir.name[:8]})" if offset == 0 else ""
+        ag_title = (
+            (first_title or f"Antigravity ({cdir.name[:8]})") if offset == 0 else ""
         )
         self.db.upsert_session(
             session_id=session_id,
@@ -980,11 +981,14 @@ class TranscriptIngestor:
                 cwd = str(rec["cwd"])
             role = str(rec.get("role") or (rec.get("payload") or {}).get("role") or "")
             if role in ("user", "assistant"):
-                txt = scrub_secrets(
-                    extract_content_text(
-                        rec.get("content") or (rec.get("payload") or {}).get("content")
-                    )
-                ).strip()
+                raw_txt = extract_content_text(
+                    rec.get("content") or (rec.get("payload") or {}).get("content")
+                )
+                if not cwd:
+                    inferred = extract_codex_cwd(raw_txt)
+                    if inferred:
+                        cwd = inferred
+                txt = scrub_secrets(strip_xml_wrappers(raw_txt)).strip()
                 if txt:
                     if role == "user" and not first_title:
                         first_title = txt[:75].replace("\n", " ")
@@ -1005,10 +1009,11 @@ class TranscriptIngestor:
                     next_idx += 1
 
         if turns or offset == 0:
+            cx_title = (first_title or f"Codex ({jf.stem[:8]})") if offset == 0 else ""
             self.db.upsert_session(
                 session_id=sid,
                 source="codex-local",
-                title=first_title or f"Codex ({jf.stem[:8]})",
+                title=cx_title,
                 account_hint="codex-cli",
                 cwd=cwd,
                 status="idle",

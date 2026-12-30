@@ -109,26 +109,31 @@ kbd {
   padding: 0 12px;
   background: var(--side);
   border-bottom: 1px solid var(--line);
-  gap: 12px;
+  gap: 8px;
   flex-shrink: 0;
   user-select: none;
+  overflow: hidden;
 }
 
 .topbar-left,
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  white-space: nowrap;
 }
 
 .brand-mark {
   color: var(--key);
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -136,6 +141,7 @@ kbd {
   font-size: 13.5px;
   letter-spacing: -0.015em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .ver-tag {
@@ -147,6 +153,7 @@ kbd {
   background: var(--key-soft);
   color: var(--key);
   border: 1px solid var(--key-line);
+  white-space: nowrap;
 }
 
 .conn-indicator {
@@ -223,14 +230,15 @@ kbd {
 .cmdk-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   background: var(--desk);
   color: var(--soft);
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 4px 9px;
+  padding: 4px 8px;
   font-size: 11.5px;
   cursor: pointer;
+  white-space: nowrap;
 }
 .cmdk-trigger:hover {
   color: var(--ink);
@@ -243,8 +251,23 @@ kbd {
   white-space: nowrap;
 }
 
+@media (max-width: 1220px) {
+  .cmdk-trigger span {
+    display: none;
+  }
+  .seg-tab kbd {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  .conn-indicator {
+    display: none;
+  }
+}
+
 /* 3-Pane Workbench Grid */
 .app-shell {
+  position: relative;
   display: grid;
   grid-template-columns: var(--sidebar-w) 4px minmax(0, 1fr) 4px var(--composer-w);
   flex: 1;
@@ -269,6 +292,31 @@ kbd {
 
 .app-shell.sidebar-collapsed.composer-collapsed {
   grid-template-columns: 0px 0px minmax(0, 1fr) 0px 0px;
+}
+
+/* Overlay Composer Drawer on Narrow Viewports (<= 1160px) so Center Pane stays wide */
+@media (max-width: 1160px) {
+  .app-shell,
+  .app-shell.composer-collapsed {
+    grid-template-columns: var(--sidebar-w) 4px minmax(0, 1fr);
+  }
+  .app-shell.sidebar-collapsed,
+  .app-shell.sidebar-collapsed.composer-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #splitter-right {
+    display: none !important;
+  }
+  .composer-pane {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(380px, 90vw);
+    border-left: 1px solid var(--line-on);
+    box-shadow: var(--lift);
+    z-index: 50;
+  }
 }
 
 .splitter {

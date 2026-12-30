@@ -259,7 +259,8 @@ document.getElementById("btn-theme").addEventListener("click", async (e) => {
   if (localStorage.getItem("acb_sidebar_collapsed") === "1") {
     shell.classList.add("sidebar-collapsed");
   }
-  if (localStorage.getItem("acb_composer_collapsed") === "1") {
+  const savedComposerPref = localStorage.getItem("acb_composer_collapsed");
+  if (savedComposerPref === "1" || (savedComposerPref === null && window.innerWidth <= 1160)) {
     shell.classList.add("composer-collapsed");
   }
 
@@ -271,13 +272,15 @@ document.getElementById("btn-theme").addEventListener("click", async (e) => {
     );
   });
 
-  document.getElementById("btn-toggle-composer").addEventListener("click", () => {
+  const toggleComposer = () => {
     shell.classList.toggle("composer-collapsed");
     localStorage.setItem(
       "acb_composer_collapsed",
       shell.classList.contains("composer-collapsed") ? "1" : "0"
     );
-  });
+  };
+  document.getElementById("btn-toggle-composer").addEventListener("click", toggleComposer);
+  document.getElementById("btn-close-composer").addEventListener("click", toggleComposer);
 
   let dragMode = null;
   spLeft.addEventListener("mousedown", (e) => {
@@ -866,7 +869,10 @@ async function renderHandoffTab(sessionId, scrollEpisodeIdx = null) {
               }
             </div>
           </div>
-          <button id="btn-go-audit" class="btn ghost sm">세션 진단 보기 →</button>
+          <div class="row-gap">
+            <button id="btn-open-composer-inline" class="btn primary sm">이어받기 패킷</button>
+            <button id="btn-go-audit" class="btn ghost sm">세션 진단 →</button>
+          </div>
         </div>
         ${renderContextSparklineSvg(detail.context_curve)}
       </div>
@@ -910,6 +916,11 @@ async function renderHandoffTab(sessionId, scrollEpisodeIdx = null) {
     if (cwdBtn) {
       cwdBtn.addEventListener("click", () => window.pywebview.api.open_in_explorer("custom", s.cwd));
     }
+    document.getElementById("btn-open-composer-inline").addEventListener("click", () => {
+      const shell = document.getElementById("app-shell");
+      shell.classList.remove("composer-collapsed");
+      localStorage.setItem("acb_composer_collapsed", "0");
+    });
     document.getElementById("btn-go-audit").addEventListener("click", () => switchTab("audit"));
 
     const submitNewDecision = async () => {

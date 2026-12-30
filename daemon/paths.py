@@ -35,6 +35,14 @@ _ADD_META_RE = re.compile(
 _SETTINGS_CHG_RE = re.compile(
     r"<USER_SETTINGS_CHANGE>.*?</USER_SETTINGS_CHANGE>", re.DOTALL
 )
+_CODEX_ENV_RE = re.compile(
+    r"<environment_context>.*?</environment_context>", re.DOTALL
+)
+_CODEX_INSTR_RE = re.compile(
+    r"<(?:user_instructions|permissions instructions|developer_instructions)>.*?</(?:user_instructions|permissions instructions|developer_instructions)>",
+    re.DOTALL,
+)
+_CODEX_CWD_RE = re.compile(r"<cwd>\s*(.*?)\s*</cwd>", re.DOTALL)
 
 
 def is_frozen() -> bool:
@@ -210,6 +218,13 @@ def scrub_secrets(text: str) -> str:
     return _KV_SECRET_RE.sub(r"\1[REDACTED]\2", out)
 
 
+def extract_codex_cwd(text: str) -> str:
+    if not text:
+        return ""
+    m = _CODEX_CWD_RE.search(text)
+    return normalize_cwd(m.group(1)) if m else ""
+
+
 def strip_xml_wrappers(text: str) -> str:
     if not text:
         return ""
@@ -219,4 +234,6 @@ def strip_xml_wrappers(text: str) -> str:
     out = _SYS_REMINDER_RE.sub("", text)
     out = _ADD_META_RE.sub("", out)
     out = _SETTINGS_CHG_RE.sub("", out)
+    out = _CODEX_ENV_RE.sub("", out)
+    out = _CODEX_INSTR_RE.sub("", out)
     return out.strip()

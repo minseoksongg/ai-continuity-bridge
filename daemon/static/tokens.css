@@ -35,8 +35,8 @@
   --code: "JetBrains Mono", Consolas, "Cascadia Mono", "Pretendard Variable", monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --sidebar-w: 304px;
-  --composer-w: 372px;
+  --sidebar-w: 272px;
+  --composer-w: 356px;
 }
 
 :root[data-look="light"] {
